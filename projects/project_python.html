@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <title>Python – Risk Factors of Cancer</title>
+
+
+  <link rel="stylesheet" href="../assets/css/main.css" />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1/themes/prism-tomorrow.css" />
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/prism.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-python.min.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+  <style>
+
+    body {
+      direction: rtl;
+      text-align: right;
+      font-family: Arial, sans-serif;
+      background-color: #000;
+      color: #fff;
+    }
+
+
+    a {
+      color: #4ea9ff;
+    }
+
+    .ltr {
+      direction: ltr;
+      unicode-bidi: bidi-override;
+      display: inline-block;
+    }
+
+    .break {
+      word-break: break-all;
+      overflow-wrap: anywhere;
+    }
+
+
+    #main {
+      background: #000;
+      color: #fff;
+      padding: 2rem;
+    }
+
+    .inner {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+
+    pre, code {
+      direction: ltr;
+      text-align: left;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 15px;
+      overflow-x: auto;
+    }
+
+    pre {
+      background: #111;
+      border-radius: 8px;
+      padding: 1rem;
+      border: 1px solid #333;
+    }
+
+    .nb-output {
+      background-color: #111;
+      border: 1px solid #333;
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+    }
+
+
+    #notebook {
+      background: #000;
+      color: #fff;
+      line-height: 1.8;
+      margin-top: 1.5rem;
+    }
+
+    #notebook img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: .75rem 0;
+    }
+
+
+    #notebook table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 16px;
+    }
+
+    #notebook th, #notebook td {
+      border: 1px solid #444;
+      padding: 8px 10px;
+      text-align: left;
+    }
+
+    #notebook th {
+      background-color: #222;
+      color: #fff;
+    }
+
+    #notebook tr:nth-child(even) {
+      background-color: #181818;
+    }
+
+    #notebook tr:hover {
+      background-color: #252525;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="wrapper">
+
+
+    <header id="header" class="alt">
+      <a href="../index.html" class="logo" style="color:white;">
+      → BACK TO PORTFOLIO 
+      </a>
+    </header>
+
+
+    <section id="main" class="wrapper">
+      <div class="inner">
+
+        <h1>Python – Risk Factors of Cancer</h1>
+
+        <h2>ביבליוגרפיה</h2>
+
+        <p>
+          TODAY CANCER –  
+          <a class="ltr break" href="https://gco.iarc.fr/today/en/dataviz/bars?mode=population&group_population=0&populations=376_935&sexes=0&key=crude_rate&age_end=14&types=0&sort_by=value0"
+             target="_blank">
+            https://gco.iarc.fr/today/en/dataviz/bars?mode=population&group_population=0&...
+          </a>
+        </p>
+
+        <p>
+          KAGGLE –  
+          <a class="ltr break" href="https://www.kaggle.com/datasets/zahidmughal2343/global-cancer-patients-2015-2024"
+             target="_blank">
+            https://www.kaggle.com/datasets/zahidmughal2343/global-cancer-patients-2015-2024
+          </a>
+        </p>
+
+        <div id="notebook">טוען מחברת…</div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    const filePath = '../files/risk-factors-cancer.ipynb';
+
+    function appendTextOutput(host, text) {
+      const pre = document.createElement('pre');
+      pre.className = 'nb-output';
+      pre.textContent = text;
+      host.appendChild(pre);
+    }
+
+    function appendHtmlOutput(host, html) {
+      const div = document.createElement('div');
+      div.className = 'nb-output';
+      div.innerHTML = Array.isArray(html) ? html.join('') : html;
+      host.appendChild(div);
+    }
+
+    function appendImageOutput(host, b64, mime) {
+      const img = document.createElement('img');
+      img.src = 'data:' + mime + ';base64,' +
+                (Array.isArray(b64) ? b64.join('') : b64);
+      img.className = 'nb-output';
+      host.appendChild(img);
+    }
+
+    fetch(filePath)
+      .then(r => {
+        if (!r.ok) throw new Error('HTTP ' + r.status + ' – ' + filePath);
+        return r.json();
+      })
+      .then(nb => {
+        const cells = nb.cells || [];
+        const nbEl = document.getElementById('notebook');
+        nbEl.innerHTML = '';
+
+        cells.forEach(cell => {
+          if (cell.cell_type === 'markdown') {
+            const md = (cell.source || []).join('');
+            nbEl.insertAdjacentHTML('beforeend', marked.parse(md));
+
+          } else if (cell.cell_type === 'code') {
+            const code = (cell.source || []).join('');
+            const pre = document.createElement('pre');
+            const codeEl = document.createElement('code');
+
+            codeEl.className = 'language-python';
+            codeEl.textContent = code;
+
+            pre.appendChild(codeEl);
+            nbEl.appendChild(pre);
+
+            if (window.Prism) Prism.highlightElement(codeEl);
+
+            (cell.outputs || []).forEach(out => {
+              const data = out.data || {};
+              const otype = out.output_type;
+
+              if (data['image/png']) {
+                appendImageOutput(nbEl, data['image/png'], 'image/png');
+
+              } else if (data['image/jpeg']) {
+                appendImageOutput(nbEl, data['image/jpeg'], 'image/jpeg');
+
+              } else if (data['text/html']) {
+                appendHtmlOutput(nbEl, data['text/html']);
+
+              } else if (data['text/plain']) {
+                appendTextOutput(
+                  nbEl,
+                  Array.isArray(data['text/plain']) ? data['text/plain'].join('') : data['text/plain']
+                );
+
+              } else if (otype === 'stream' && out.text) {
+                appendTextOutput(
+                  nbEl,
+                  Array.isArray(out.text) ? out.text.join('') : out.text
+                );
+              }
+            });
+          }
+        });
+      })
+      .catch(err => {
+        document.getElementById('notebook').textContent =
+          'שגיאה בטעינת המחברת: ' + err.message;
+      });
+  </script>
+
+</body>
+</html>

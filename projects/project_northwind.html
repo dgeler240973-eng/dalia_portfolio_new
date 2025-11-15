@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>Northwind SQL</title>
+
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1/themes/prism.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-core.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/plugins/autoloader/prism-autoloader.min.js"
+          data-autoloader-path="https://cdn.jsdelivr.net/npm/prismjs@1/components/"></script>
+
+  <style>
+    pre {
+      direction: ltr;
+      text-align: left;
+      background:#111;
+      padding:1rem;
+      border-radius:8px;
+      overflow:auto;
+      color:#fff;
+    }
+  </style>
+</head>
+
+<body style="background:#000;">
+  <div id="wrapper">
+
+    <header id="header" class="alt">
+      <a href="../index.html" class="logo" style="color:white;">
+       → BACK TO PORTFOLIO 
+      </a>
+    </header>
+
+
+    <section id="main" class="wrapper" 
+             style="background:#000; color:#fff; direction:rtl; text-align:right; padding:2rem;">
+
+      <h1>קובץ SQL – Northwind</h1>
+
+      <pre><code id="sqlcode" class="language-sql">טוען קובץ…</code></pre>
+
+    </section>
+
+  </div>
+
+  <script>
+    fetch('../files/Northwind.sql')
+      .then(r => r.text())
+      .then(t => {
+        const el = document.getElementById('sqlcode');
+        el.textContent = t;
+        if (window.Prism) Prism.highlightElement(el);
+      })
+      .catch(err => {
+        document.getElementById('sqlcode').textContent = 'שגיאה: ' + err.message;
+      });
+  </script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <title>DALIA_TOURS.sql</title>
+
+
+  <link rel="stylesheet" href="../assets/css/main.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1/themes/prism.css" />
+
+
+  <style>
+    body {
+      background: #000;
+    }
+
+    #main {
+      background: #000;
+      color: #fff;
+      padding: 2rem;
+    }
+
+    .inner {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    pre {
+      background: #111;
+      padding: 1.5rem;
+      border-radius: 12px;
+      overflow-x: auto;
+      direction: ltr;
+      text-align: left;
+    }
+  </style>
+
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/prism.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-sql.min.js"></script>
+</head>
+
+<body>
+  <div id="wrapper">
+
+    <header id="header" class="alt">
+      <a href="../index.html" class="logo" style="color:white;">
+       → BACK TO PORTFOLIO 
+      </a>
+    </header>
+
+    <section id="main" class="wrapper">
+      <div class="inner">
+        <header class="major">
+          <h1>קובץ SQL – DALIA_TOURS</h1>
+        </header>
+
+        <pre><code id="sqlcode" class="language-sql">טוען קובץ…</code></pre>
+      </div>
+    </section>
+  </div>
+
+<script>
+  fetch('../files/DALIA_TOURS.sql')
+    .then(r => r.text())
+    .then(t => {
+      const el = document.getElementById('sqlcode');
+      el.textContent = t;
+      if (window.Prism) Prism.highlightElement(el);
+    })
+    .catch(err => {
+      document.getElementById('sqlcode').textContent =
+        'שגיאה: ' + err.message;
+    });
+</script>
+</body>
+</html>
